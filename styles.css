@@ -1,0 +1,283 @@
+:root {
+  color-scheme: dark;
+  font-family: Impact, "Arial Black", "Segoe UI", sans-serif;
+  --blood: #df1b1b;
+  --hot-blood: #ff3b24;
+  --ash: #e9dfd8;
+  --black: #070606;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ash);
+  background:
+    radial-gradient(ellipse at 50% 112%, rgba(255, 54, 20, 0.52) 0, rgba(157, 20, 10, 0.22) 18%, transparent 42%),
+    radial-gradient(circle at 50% 40%, rgba(84, 10, 10, 0.7) 0, rgba(29, 5, 5, 0.82) 34%, #080606 68%, #020202 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+}
+
+body::before {
+  inset: 0;
+  opacity: 0.16;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.018) 6px 7px),
+    repeating-linear-gradient(0deg, transparent 0 7px, rgba(255, 255, 255, 0.012) 8px 9px);
+  mix-blend-mode: screen;
+}
+
+body::after {
+  width: 130%;
+  height: 170px;
+  left: -15%;
+  bottom: -125px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ff5428 0, #d82a12 22%, #6e0b05 46%, transparent 70%);
+  filter: blur(14px);
+  animation: hellfire 4s ease-in-out infinite alternate;
+}
+
+@keyframes hellfire {
+  from { transform: translateY(18px) scaleX(0.9); opacity: 0.72; }
+  to { transform: translateY(-8px) scaleX(1.08); opacity: 1; }
+}
+
+.game {
+  position: relative;
+  z-index: 1;
+  width: min(88vw, 430px);
+  text-align: center;
+  padding: 28px 24px 24px;
+  border: 1px solid rgba(210, 42, 28, 0.22);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 50% 115%, rgba(190, 35, 20, 0.16), transparent 38%),
+    linear-gradient(180deg, rgba(18, 14, 14, 0.96), rgba(5, 5, 5, 0.96));
+  box-shadow:
+    0 36px 100px rgba(0, 0, 0, 0.96),
+    0 0 55px rgba(125, 7, 7, 0.32),
+    inset 0 0 45px rgba(0, 0, 0, 0.62);
+}
+
+.game.infernal-mode {
+  width: min(92vw, 520px);
+}
+
+.game::before,
+.game::after {
+  content: none;
+}
+
+.game::before {
+  display: none;
+}
+
+.game::after {
+  display: none;
+}
+
+h1 {
+  margin: 0 0 10px;
+  color: #f3ece7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.15rem, 8vw, 3.35rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow:
+    2px 2px 0 #3e0505,
+    0 0 24px rgba(223, 27, 27, 0.66);
+}
+
+.creator {
+  margin-bottom: 14px;
+  color: #a47d75;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.status {
+  min-height: 36px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  color: #e0cfc8;
+  border-top: 1px solid rgba(223, 27, 27, 0.38);
+  border-bottom: 1px solid rgba(223, 27, 27, 0.38);
+  background: linear-gradient(90deg, transparent, rgba(223, 27, 27, 0.07), transparent);
+  font-family: "Courier New", monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 4px;
+  border: 1px solid rgba(112, 20, 16, 0.58);
+  background: #080707;
+}
+
+.mode-button {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: #9d8d87;
+  background: transparent;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mode-button.active {
+  border-color: #7d1717;
+  color: #f3e9e5;
+  background: linear-gradient(180deg, #681313, #330707);
+  box-shadow: 0 0 14px rgba(223, 27, 27, 0.18);
+}
+
+.mode-button:focus-visible {
+  outline: 2px solid #ff5a45;
+  outline-offset: 2px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(112, 20, 16, 0.76);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(223, 27, 27, 0.13), transparent 56%),
+    #050404;
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.95),
+    0 0 35px rgba(125, 7, 7, 0.22);
+}
+
+.board.infernal {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 6px;
+}
+
+.board.infernal .cell {
+  font-size: clamp(2.3rem, 11vw, 4.2rem);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid #351010;
+  border-radius: 0;
+  color: #f5ece8;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 42%),
+    #111010;
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(223, 27, 27, 0.04);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 16vw, 5.4rem);
+  font-weight: 900;
+  line-height: 1;
+  cursor: crosshair;
+  transition: transform 100ms ease, border-color 100ms ease, background 100ms ease, box-shadow 100ms ease;
+}
+
+.cell:hover:empty {
+  border-color: rgba(223, 27, 27, 0.75);
+  background:
+    radial-gradient(circle, rgba(223, 27, 27, 0.16), transparent 70%),
+    #151010;
+  box-shadow:
+    inset 0 0 25px rgba(223, 27, 27, 0.08),
+    0 0 14px rgba(223, 27, 27, 0.18);
+  transform: scale(0.97);
+}
+
+.cell.x {
+  color: #f1e5e1;
+  text-shadow:
+    3px 3px 0 #7e1010,
+    0 0 18px rgba(223, 27, 27, 0.85);
+}
+
+.cell.o {
+  color: #b41414;
+  text-shadow:
+    2px 2px 0 #260505,
+    0 0 16px rgba(255, 42, 42, 0.72);
+}
+
+.cell.win {
+  border-color: var(--hot-blood);
+  background:
+    radial-gradient(circle, rgba(223, 27, 27, 0.34), transparent 66%),
+    #190909;
+  box-shadow:
+    inset 0 0 20px rgba(223, 27, 27, 0.32),
+    0 0 18px rgba(223, 27, 27, 0.52);
+}
+
+.restart {
+  min-width: 168px;
+  margin-top: 18px;
+  padding: 12px 22px;
+  border: 1px solid #a71919;
+  border-radius: 0;
+  color: #f3e9e5;
+  background:
+    linear-gradient(180deg, #7b1515 0, #430909 100%);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.12),
+    0 8px 22px rgba(0, 0, 0, 0.55);
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 100ms ease, filter 100ms ease, box-shadow 100ms ease;
+}
+
+.restart:hover {
+  filter: brightness(1.22);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.14),
+    0 0 20px rgba(223, 27, 27, 0.36);
+  transform: translateY(-2px);
+}
+
+.restart:active {
+  transform: translateY(1px);
+}
+
+.restart:focus-visible,
+.cell:focus-visible {
+  outline: 2px solid #ff5a45;
+  outline-offset: 3px;
+}
